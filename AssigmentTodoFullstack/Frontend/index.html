@@ -30,6 +30,8 @@
     <button type="submit">Signin</button>
   </form>
 
+  <button id="logout">Logout</button>
+
   <h2>Add Todo</h2>
   <form id="todoForm">
     <input type="text" id="todoInput" placeholder="Enter todo" required />
@@ -73,6 +75,12 @@
             "password" : password
         })
       });
+
+      document.getElementById("logout").addEventListener("click",(e)=>{
+        e.preventDefault();
+        token = "";
+        const todolist = document.getElementById("todos").replaceChildren();
+      })
 
       const data = await res.json();
       if (data.token) {
